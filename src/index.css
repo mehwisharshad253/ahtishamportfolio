@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* DAY (default — clean light studio like reference) */
+:root,
+[data-theme="day"] {
+  --bg-top: #e8eef7;
+  --bg-bottom: #f3f1ea;
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-strong: #ffffff;
+  --ink: #0f1014;
+  --ink-muted: #525663;
+  --border: rgba(15, 16, 20, 0.1);
+  --purple: #7c3aed;
+  --purple-deep: #5b21b6;
+  --lime: #a3e635;
+  --lime-deep: #65a30d;
+  --key-cream: #f4f2ec;
+  --key-cream-side: #d8d4c8;
+  --key-black: #18181b;
+  --key-black-side: #09090b;
+  --blend-mode: multiply;
+}
+
+/* DUSK (soft warm sunset studio) */
+[data-theme="dusk"] {
+  --bg-top: #26213d;
+  --bg-bottom: #3b2a4a;
+  --surface: rgba(34, 28, 52, 0.72);
+  --surface-strong: #231d36;
+  --ink: #f7f4ff;
+  --ink-muted: #bfb7d6;
+  --border: rgba(255, 255, 255, 0.14);
+  --purple: #a78bfa;
+  --purple-deep: #6d28d9;
+  --lime: #bef264;
+  --lime-deep: #65a30d;
+  --key-cream: #ebe6f5;
+  --key-cream-side: #c2b8d6;
+  --key-black: #14111f;
+  --key-black-side: #08060e;
+  --blend-mode: normal;
+}
+
+/* NIGHT (deep dark studio) */
+[data-theme="night"] {
+  --bg-top: #0b0b10;
+  --bg-bottom: #12121a;
+  --surface: rgba(20, 20, 28, 0.8);
+  --surface-strong: #15151f;
+  --ink: #f4f4f5;
+  --ink-muted: #9ca3af;
+  --border: rgba(255, 255, 255, 0.12);
+  --purple: #8b5cf6;
+  --purple-deep: #5b21b6;
+  --lime: #a3e635;
+  --lime-deep: #4d7c0f;
+  --key-cream: #e5e4e2;
+  --key-cream-side: #a3a3a3;
+  --key-black: #18181b;
+  --key-black-side: #070709;
+  --blend-mode: normal;
+}
+
+html {
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  transition: background 450ms ease, color 300ms ease;
+}
+
+.studio-surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Smooth blend for pure-white-bg 3D renders on Day theme */
+.render-blend {
+  mix-blend-mode: var(--blend-mode);
+  transition: filter 350ms ease;
+}
+
+[data-theme="dusk"] .render-blend,
+[data-theme="night"] .render-blend {
+  border-radius: 1.75rem;
+  box-shadow: 0 28px 70px -24px rgba(0, 0, 0, 0.65);
+}
+
+/* Tactile 3D Mechanical Keycap Base */
+.keycap-3d {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1.15rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  transform-style: preserve-3d;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+  cursor: pointer;
+}
+
+.keycap-3d::before {
+  content: "";
+  position: absolute;
+  inset: 7% 10% 18% 10%;
+  border-radius: 0.75rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.04));
+  pointer-events: none;
+}
+
+.keycap-cream {
+  background: linear-gradient(160deg, #faf8f4, var(--key-cream));
+  color: #18181b;
+  box-shadow:
+    0 14px 0 var(--key-cream-side),
+    0 24px 36px rgba(15, 16, 20, 0.14),
+    inset 0 2px 1px rgba(255, 255, 255, 0.9);
+}
+
+.keycap-cream:hover {
+  transform: translateY(3px);
+  box-shadow:
+    0 11px 0 var(--key-cream-side),
+    0 18px 26px rgba(15, 16, 20, 0.14),
+    inset 0 2px 1px rgba(255, 255, 255, 0.9);
+}
+
+.keycap-cream:active {
+  transform: translateY(10px);
+  box-shadow:
+    0 4px 0 var(--key-cream-side),
+    0 8px 14px rgba(15, 16, 20, 0.12);
+}
+
+.keycap-black {
+  background: linear-gradient(160deg, #2b2b30, var(--key-black));
+  color: #fafafa;
+  box-shadow:
+    0 14px 0 var(--key-black-side),
+    0 24px 38px rgba(0, 0, 0, 0.28),
+    inset 0 2px 1px rgba(255, 255, 255, 0.16);
+}
+
+.keycap-black:hover {
+  transform: translateY(3px);
+  box-shadow:
+    0 11px 0 var(--key-black-side),
+    0 18px 26px rgba(0, 0, 0, 0.28),
+    inset 0 2px 1px rgba(255, 255, 255, 0.16);
+}
+
+.keycap-black:active {
+  transform: translateY(10px);
+  box-shadow:
+    0 4px 0 var(--key-black-side),
+    0 8px 14px rgba(0, 0, 0, 0.25);
+}
+
+.keycap-purple {
+  background: linear-gradient(160deg, #9f67ff, var(--purple));
+  color: #ffffff;
+  box-shadow:
+    0 14px 0 var(--purple-deep),
+    0 24px 40px rgba(124, 58, 237, 0.35),
+    inset 0 2px 1px rgba(255, 255, 255, 0.35);
+}
+
+.keycap-purple:hover {
+  transform: translateY(3px);
+  box-shadow:
+    0 11px 0 var(--purple-deep),
+    0 18px 28px rgba(124, 58, 237, 0.32);
+}
+
+.keycap-purple:active {
+  transform: translateY(10px);
+  box-shadow:
+    0 4px 0 var(--purple-deep),
+    0 8px 14px rgba(124, 58, 237, 0.26);
+}
+
+.keycap-lime {
+  background: linear-gradient(160deg, #c7f96e, var(--lime));
+  color: #18181b;
+  box-shadow:
+    0 14px 0 var(--lime-deep),
+    0 24px 36px rgba(132, 204, 22, 0.28),
+    inset 0 2px 1px rgba(255, 255, 255, 0.5);
+}
+
+.keycap-lime:hover {
+  transform: translateY(3px);
+  box-shadow:
+    0 11px 0 var(--lime-deep),
+    0 18px 24px rgba(132, 204, 22, 0.24);
+}
+
+.keycap-lime:active {
+  transform: translateY(10px);
+  box-shadow:
+    0 4px 0 var(--lime-deep),
+    0 8px 14px rgba(132, 204, 22, 0.2);
+}
+
+@keyframes float-key {
+  0%, 100% { transform: translateY(0px) rotate(var(--key-rot, 0deg)); }
+  50% { transform: translateY(-12px) rotate(calc(var(--key-rot, 0deg) + 3deg)); }
+}
+
+.animate-float-key {
+  animation: float-key 6s ease-in-out infinite;
+}
+
+/* Minimal scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 58, 237, 0.6);
+}
